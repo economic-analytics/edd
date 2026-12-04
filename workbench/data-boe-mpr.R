@@ -40,7 +40,7 @@ boe_process_mpr <- function(mpr_path = NULL) {
   i = 1
   data <- lapply(data_sheets, function(sht) {
     df <- readxl::read_excel(mpr_path, sheet = sht, na = c("n.a."), skip = 4) # |>
-      tidyr::pivot_longer(-1, names_to = "scenario.name", values_drop_na = TRUE) |>
+      tidyr::pivot_longer(-1, names_to = "scenario.name", values_drop_na = TRUE) # |>
       # dplyr::mutate(variable.name = sapply(metadata, \(x) x$title)[i]) |>
       # dplyr::mutate(date_text_to_df(date)) |>
       # dplyr::mutate(variable.code = variable.name) |>
