@@ -62,11 +62,15 @@ ons_process_prod <- function() {
 # new stuff here
 
 ons_process_prod_lad <- function() {
-  url <- "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/labourproductivity/datasets/subregionalproductivitylabourproductivityindicesbylocalauthoritydistrict"
-  meta <- extract_ons_metadata(url)
-  local_path <- "data-raw/prod_lad.xls"
+  meta <- extract_ons_metadata(edd_dict$page_url[edd_dict$id == "PROD_LAD"])
 
-  download.file(meta$files, local_path, mode = "wb")
+  filepath <- file.path("data-raw", basename(meta$files))
+  
+  download.file(
+    meta$files,
+    filepath,
+    mode = "wb"
+  )
 
   sheets <- c(
     index_hour = "A1",
@@ -76,7 +80,7 @@ ons_process_prod_lad <- function() {
   )
 
   prod_lad <- lapply(sheets, function(sht) {
-    x <- readxl::read_excel(local_path, sheet = sht, skip = 4)
+    x <- readxl::read_excel(filepath, sheet = sht, skip = 4)
     names(x) <- gsub("[A-Za-z]*\\_", "", names(x))
     return(x)
   }) |>
